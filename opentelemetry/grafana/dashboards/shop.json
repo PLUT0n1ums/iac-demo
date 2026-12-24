@@ -1,0 +1,13 @@
+{"uid":"shop","title":"Shop","refresh":"5s","schemaVersion":39,"time":{"from":"now-15m","to":"now"},
+"panels":[
+{"id":1,"type":"timeseries","title":"Requests per second","gridPos":{"x":0,"y":0,"w":12,"h":8},"datasource":{"uid":"prom"},
+ "targets":[{"refId":"A","expr":"sum by (path) (rate(shop_requests_total[1m]))","legendFormat":"{{path}}"}]},
+{"id":2,"type":"timeseries","title":"Errors per second","gridPos":{"x":12,"y":0,"w":12,"h":8},"datasource":{"uid":"prom"},
+ "targets":[{"refId":"A","expr":"sum(rate(shop_requests_total{status=\"500\"}[1m]))","legendFormat":"errors"}]},
+{"id":3,"type":"timeseries","title":"95th percentile latency (s)","gridPos":{"x":0,"y":8,"w":12,"h":8},"datasource":{"uid":"prom"},
+ "targets":[{"refId":"A","expr":"histogram_quantile(0.95, sum by (le, path) (rate(shop_request_seconds_bucket[1m])))","legendFormat":"{{path}}"}]},
+{"id":4,"type":"stat","title":"Total orders","gridPos":{"x":12,"y":8,"w":12,"h":8},"datasource":{"uid":"prom"},
+ "targets":[{"refId":"A","expr":"shop_orders_total"}]},
+{"id":5,"type":"logs","title":"App logs (Loki)","gridPos":{"x":0,"y":16,"w":24,"h":10},"datasource":{"uid":"loki"},
+ "targets":[{"refId":"A","expr":"{service_name=\"shop\"}"}]}
+]}
